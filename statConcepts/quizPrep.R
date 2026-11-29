@@ -50,5 +50,3 @@ allFour = round(sum(all[4, 1:4]), digits = 2)
 all $ score = c(allOne, allTwo, allThree, allFour)
 
 # end
-
-# statistical concepts!
