@@ -1,9 +1,7 @@
-# after importing readxl library
-
-# create a dataframe 
+library(readxl)
 path = "C:\\Users\\Dalba\\OneDrive\\Desktop\\university\\20261\\dsp\\data.xlsx"
-    # notice! this path will only work on my device, download the document and copy the path from your own device before running this code
-frame = read_excel(path, header = TRUE)
+# notice! this path will only work on my device, download the document and copy the path from your own device before running this code
+frame = read_excel(path)
 
 # specify what variables we need for analysis
 neededVariables = frame[, c("Age at enrollment", "Previous qualification (grade)", "Admission grade", "Curricular units 1st sem (approved)", "Curricular units 1st sem (grade)", "Curricular units 2nd sem (approved)", "Curricular units 2nd sem (grade)", "Unemployment rate", "Inflation rate")]
@@ -45,3 +43,119 @@ final = rbind(
 )
 
 zscore = head(data.frame(scale(neededVariables)))
+
+cor_matrix = round(cor(neededVariables), digits = 2)
+
+final
+zscore
+cor_matrix
+
+# frequency distributions for key categorical attributes
+table(frame $ Target)
+table(frame $ Gender)
+table(frame $ `Tuition fees up to date`)
+table(frame $ `Scholarship holder`)
+table(frame $ Debtor)
+
+# ANOVA 1: Admission grade by Target
+data = read_excel(path) %>%
+  mutate(Target = factor(Target, ordered = TRUE),
+         Course = factor(Course))
+glimpse(data)
+
+data %>%
+  group_by(Target) %>%
+  summarise(count = n(),
+            mean_value = mean(`Admission grade`, na.rm = TRUE),
+            sd_value = sd(`Admission grade`, na.rm = TRUE))
+
+ggplot(data, aes(x = Target, y = `Admission grade`, fill = Target)) +
+  geom_boxplot() +
+  geom_jitter(shape = 15, color = "steelblue") +
+  theme_classic()
+
+anova_1 <- aov(`Admission grade` ~ Target, data = data)
+summary(anova_1)
+
+# ANOVA 2: Admission grade by Course:
+data %>%
+  group_by(Course) %>%
+  summarise(count = n(),
+            mean_value = mean(`Admission grade`, na.rm = TRUE),
+            sd_value = sd(`Admission grade`, na.rm = TRUE))
+
+ggplot(data, aes(x = Course, y = `Admission grade`, fill = Course)) +
+  geom_boxplot() +
+  geom_jitter(shape = 15, color = "steelblue") +
+  theme_classic()
+
+anova_2 <- aov(`Admission grade` ~ Course, data = data)
+summary(anova_2)
+
+# ANOVA 3: Age at enrollment by Target
+data %>%
+  group_by(Target) %>%
+  summarise(count = n(),
+            mean_value = mean(`Age at enrollment`, na.rm = TRUE),
+            sd_value = sd(`Age at enrollment`, na.rm = TRUE))
+
+ggplot(data, aes(x = Target, y = `Age at enrollment`, fill = Target)) +
+  geom_boxplot() +
+  geom_jitter(shape = 15, color = "steelblue") +
+  theme_classic()
+
+anova_3 <- aov(`Age at enrollment` ~ Target, data = data)
+summary(anova_3)
+
+# Correlation:
+data <- data %>%
+  select(`Age at enrollment`,
+         `Previous qualification (grade)`,
+         `Admission grade`,
+         `Curricular units 1st sem (approved)`,
+         `Curricular units 1st sem (grade)`,
+         `Curricular units 2nd sem (approved)`,
+         `Curricular units 2nd sem (grade)`,
+         `Unemployment rate`,
+         `Inflation rate`)
+
+# Correlation between two variables
+cor(data $ `Previous qualification (grade)`, data $`Admission grade`)
+
+# Correlation matrix
+# round(cor(data), digits = 2)
+# corrplot(cor_matrix, method = "color", type = "upper")
+
+
+    # note: independent two-sample t-tests compare two unrelated groups, paired two-sample t-tests compare two related measurements from the same pairs #
+## Independent Two-Sample T-Test
+# 1: admission grade by scholarship holder
+t.test(frame $ `Admission grade` ~ frame $ `Scholarship holder`, var.equal = TRUE)
+  # H0 Hypothesis: the average admission grade for scholarship holders is the same for non-scholarship holders
+  # H1 Hypothesis: the average admission grade for scholarship holders differs significantly from non-scholarship holders
+
+# 2: admission grade by gender
+t.test(frame $ `Admission grade` ~ frame $ Gender, var.equal = TRUE)
+  # H0 Hypothesis: the average admission grade for males is the same for females
+  # H1 Hypothesis: the average admission grade for males differs significantly from females
+
+# 3: age at enrollment by gender
+t.test(frame $ `Age at enrollment` ~ frame $ Gender, var.equal = TRUE)
+  # H0 Hypothesis: the average age at enrollment for males and females is the same
+  # H1 Hypothesis: the average age at enrollment is different for males and females
+
+## Paired T-Test
+# 1: curricular units for the first and second semesters (grade)
+t.test(frame $ `Curricular units 1st sem (grade)`, frame $ `Curricular units 2nd sem (grade)`, paired = TRUE, var.equal = TRUE)
+  # H0: the grades of curricular units for the first and second semesters are the same
+  # H1: the grades of curricular units for the first and second semesters are different
+
+# 2: curricular units for the first and second semesters (approved)
+t.test(frame $ `Curricular units 1st sem (approved)`, frame $ `Curricular units 2nd sem (approved)`, paired = TRUE, var.equal = TRUE)
+  # H0: the approved curricular units for the first and second semesters are the same
+  # H1: the approved curricular units for the first and second semesters are different
+
+# 3: curricular units for the first and second semesters (credited)
+t.test(frame $ `Curricular units 1st sem (credited)`, frame $ `Curricular units 2nd sem (credited)`, paired = TRUE, var.equal = TRUE)
+  # H0: the credited curricular units for the first and second semesters are the same
+  # H1: the credited curricular units for the first and second semesters are different
