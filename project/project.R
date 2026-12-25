@@ -5,7 +5,15 @@ path = "C:\\Users\\Dalba\\OneDrive\\Desktop\\university\\20261\\dsp\\data.xlsx"
 frame = read_excel(path)
 
 # specify what variables we need for analysis
-neededVariables = frame[, c("Age at enrollment", "Previous qualification (grade)", "Admission grade", "Curricular units 1st sem (approved)", "Curricular units 1st sem (grade)", "Curricular units 2nd sem (approved)", "Curricular units 2nd sem (grade)", "Unemployment rate", "Inflation rate")]
+neededVariables = frame[, c("Age at enrollment",
+                            "Previous qualification (grade)",
+                            "Admission grade",
+                            "Curricular units 1st sem (approved)",
+                            "Curricular units 1st sem (grade)",
+                            "Curricular units 2nd sem (approved)",
+                            "Curricular units 2nd sem (grade)",
+                            "Unemployment rate",
+                            "Inflation rate")]
 
 # create a summary of all required data
 sumAge = as.numeric(summary(frame $ `Age at enrollment`))
@@ -57,6 +65,7 @@ table(frame $ Gender)
 table(frame $ `Tuition fees up to date`)
 table(frame $ `Scholarship holder`)
 table(frame $ Debtor)
+
 
 # ANOVA 1: Admission grade by Target
 data = read_excel(path) %>%
