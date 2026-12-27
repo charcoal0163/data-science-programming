@@ -32,3 +32,5 @@ plot(data $ hp, data $ mpg)
 
 # create a heatmap
 corrplot(cor(data), method = "number", type = "lower")
+# notice: method can take any of the following, [“circle”, “square”, “ellipse”, “number”, “shade”, “color”, “pie”]
+# notice: type can take any of the following, [“upper”, “lower”, “full”]
