@@ -10,6 +10,9 @@ https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+su
 3, descriptive statistics
     import dataset as a dataframe, and apply statistical methods to numerical data (min, max, mean, quantiles, standard deviation) and explain results in paragraphs - as comprehensively as possible
 
+4, inferential statistics
+    t-test, paired t-test, anova, chi-square, correlation, heatmap, box-plot
+
 sections:
 1 - technical report (revised periodically with the professor, 5 pts)
 2 - presentation (5 pts design and content)
