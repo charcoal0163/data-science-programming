@@ -1,8 +1,4 @@
-## CHI SQUARE ##
-  # used to determine if two categorical variables have a significant correlation.
-    # two categorised variables from the same population.
-
-# correlation
+## CORRELATION ##
   # measures the relationship between two variables:
     # positive: (0, 1] -> the closer to one, there is a strong direct relation
     # negative: [-1, 0) -> the closer to negative one, there is a strong inverse relation
