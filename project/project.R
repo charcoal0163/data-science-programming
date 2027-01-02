@@ -169,3 +169,21 @@ t.test(frame $ `Curricular units 1st sem (approved)`, frame $ `Curricular units 
 t.test(frame $ `Curricular units 1st sem (credited)`, frame $ `Curricular units 2nd sem (credited)`, paired = TRUE, var.equal = TRUE)
   # H0: the credited curricular units for the first and second semesters are the same
   # H1: the credited curricular units for the first and second semesters are different
+
+# heatmap
+  # used "col" parameter to change the colour scheme of the heatmap, "col.lim" to limit the range ([-1, -0.2) is all nonexistent)
+corrplot(cor(data), method = "number", col = colorRampPalette(c("blue", "yellow", "red"))(200), is.corr = FALSE, transKeepSign = FALSE, col.lim = c(-0.2, 1))
+
+# scatter plot
+Target = factor(frame $ Target, levels = c("Dropout", "Graduate", "Enrolled"))
+
+  # used "coord_cartesian" to eliminate [0, 10) in x-axis and y-axis, and and "scale_color_manual" to change the colour for each target value (dropout, graduate, enrolled)
+ggplot(data, aes(
+  x = `Curricular units 1st sem (grade)`,
+  y = `Curricular units 2nd sem (grade)`,
+  color = Target
+)) +
+  geom_point(size = 1.5) +
+  coord_cartesian(xlim = c(10, NA), ylim = c(10, NA)) +
+  scale_color_manual(values = c("#d7191c", "#fdae61", "#2b83ba")) +
+  theme_minimal()
